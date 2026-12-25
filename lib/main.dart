@@ -126,7 +126,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   void detail(Tx t) {
     final parts = Map<String, int>.from(t.parts);
     sheet((c, set) {
-      final rest = -t.amount - parts.values.fold(0, (a, b) => a + b);
+      final rest = -t.amount - parts.values.fold<int>(0, (a, b) => a + b);
       return Column(children: [
         Text('À quoi ont servi ${fcfa(-t.amount)} FCFA ?', style: bold),
         Text(rest == 0 ? 'Tout est réparti' : rest > 0 ? 'Reste ${fcfa(rest)}' : 'Trop de ${fcfa(-rest)}'),
