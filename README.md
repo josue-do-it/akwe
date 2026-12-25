@@ -1,0 +1,2 @@
+# akwe
+app manage money
